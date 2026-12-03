@@ -1,3 +1,4 @@
+import aoc.*
 
 fun main() {
     val way = "roygbv"

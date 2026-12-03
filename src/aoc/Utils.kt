@@ -1,4 +1,4 @@
-
+package aoc
 import kotlin.io.path.Path
 import kotlin.io.path.readLines
 
@@ -7,7 +7,7 @@ typealias Lines = List<String>
 /**
  * Reads lines from the given input txt file.
  */
-fun readInput(name: String) = Path("src/$name.txt").readLines()
+fun readInput(name: String) = Path("input/$name.txt").readLines()
 
 fun readInput(name: String, separator: String) = readInput(name)
     .flatMap { it.split(separator) }.filter { it.isNotEmpty() }

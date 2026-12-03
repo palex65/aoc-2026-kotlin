@@ -1,3 +1,5 @@
+import aoc.*
+
 fun main() {
     fun List<String>.toValuesSortedByOccurrence() =
         map{ it.toInt() }

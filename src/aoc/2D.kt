@@ -1,3 +1,5 @@
+package aoc
+
 /**
  * 2D data structures and operations
  * Types: Position, Direction, Map2D, Limits
