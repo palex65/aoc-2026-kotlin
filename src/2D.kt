@@ -146,7 +146,7 @@ fun CharMatrix.find(c: Char): Position {
 /**
  * Returns all positions of a char occurrences in a char matrix.
  */
-fun CharMatrix.findAll(c: Char): List<Position> = buildList {
+fun CharMatrix.findAll(c: Char): Set<Position> = buildSet {
     val m = this@findAll
     Limits(m.size, m[0].size).forEachPosition { p ->
         if (m[p] == c) add(p)
