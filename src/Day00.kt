@@ -1,4 +1,5 @@
-import aoc.readInput
+import aoc.*
+import kotlin.time.measureTime
 
 fun main() {
     fun part1(input: List<String>): Int {
@@ -9,11 +10,11 @@ fun main() {
        return 0
     }
 
-    val testInput = readInput("DayNN_test")
-    //check(part1(testInput) == ??)
-    //check(part2(testInput) == ??)
+    val testInput = readInput("Day00_test")
+    check(part1(testInput) == 0)
+    check(part2(testInput) == 0)
 
-    //val input = readInput("DayNN")
-    //part1(input).println() // ?????
-    //part2(input).println() // ?????
+    val input = readInput("Day00")
+    measureTime { part1(input).println() }.println() // ????
+    measureTime { part2(input).println() }.println() // ????
 }

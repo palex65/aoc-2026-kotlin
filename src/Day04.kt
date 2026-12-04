@@ -1,25 +1,21 @@
 import aoc.*
+import kotlin.time.measureTime
 
 fun main() {
-    fun String.isRepeated(seq: String): Boolean {
-        val parts = windowed(seq.length, seq.length, true)
-        // Check if fixed colors are compatible with the sequence
-        if (parts.any { p -> p.indices.any { i -> p[i]!='?' && seq[i]!='?' && p[i]!=seq[i] } })
-            return false
-        // Fix the sequence with the fixed colors from the parts
-        val s = StringBuilder(seq)
-        parts.forEach { p -> p.indices.forEach { i ->
-            if (s[i]=='?' && p[i]!='?') s[i] = p[i]
-        } }
-        // Check if the fixed sequence is compatible with all parts
-        return parts.all { p -> p.indices.all { i -> when(s[i]) {
-            '?' -> p[i]=='?'
-            else -> p[i]==s[i] || p[i]=='?'
-        } } }
+    fun String.isPatternRepeated(size: Int): Boolean {
+        val pattern = CharArray(size) { get(it) }
+        for (p in size..<length step size) for (i in 0..<size) {
+            val c = getOrNull(p+i) ?: break
+            val pc = pattern[i]
+            if (c == '?' || pc == c) continue
+            if (pc == '?') pattern[i] = c
+            else return false
+        }
+        return true
     }
 
     fun shortestSequence(bar: String): Int =
-        (1..bar.length).first { len -> bar.drop(len).isRepeated(bar.take(len)) }
+        (1..bar.length).first { len -> bar.isPatternRepeated(len) }
 
     fun part1(input: List<String>): Int =
         input.sumOf{ bar -> shortestSequence(bar) }
@@ -31,6 +27,6 @@ fun main() {
     check(part2(readInput("Day04_test2")) == 16)
 
     val input = readInput("Day04")
-    part1(input).println() // 7835
-    part2(input).println() // 1832
+    measureTime { part1(input).println() }.println() // 7835
+    measureTime { part2(input).println() }.println() // 1832
 }
