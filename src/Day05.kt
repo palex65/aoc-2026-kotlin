@@ -1,80 +1,48 @@
-package day05
-
 import aoc.*
 import kotlin.time.measureTime
 
-abstract class Button {
-    // APPEND, MULTIPLY, DIVIDE, REPLACE, OCTAL, BACKSAPCE
-    abstract fun press(display: Int): Int
-    open fun canPress(display: Int): Boolean = true
-}
-data class Append(val digit: Char): Button() {
-    override fun press(display: Int) = "$display$digit".toInt()
-}
-data class Multiply(val value: Int): Button() {
-    override fun press(display: Int) = display * value
-    override fun canPress(display: Int) = display > 0
-}
-data class Divide(val value: Int): Button() {
-    override fun press(display: Int) = display / value
-    override fun canPress(display: Int) = display > 0
-}
-data object Octal: Button() {
-    override fun press(display: Int) = display.toString(8).toInt()
-    override fun canPress(display: Int) = display > 0
-}
-data object BackSpace: Button() {
-    override fun press(display: Int) = display/10
-    override fun canPress(display: Int) = display > 0
-}
-data class Replace(val from: Char, val to: Char): Button() {
-    override fun press(display: Int) = display.toString().replace(from, to).toInt()
-}
-
 fun main() {
+    typealias Button = (Int) -> Int
+
     fun List<String>.toButtons(): List<Button> =
         first().split(' ').map{
             val t = it.substringAfter('[').substringBefore(']')
-            when{
-                t.length == 1 -> Append(t[0])
-                t[0] == '*' -> Multiply(t.drop(1).toInt())
-                t[0] == '/' -> Divide(t.drop(1).toInt())
-                t == "oct" -> Octal
-                t == "bksp" -> BackSpace
-                t.length == 4 && "->" in t -> Replace(t[0],t[3])
+            when {
+                t.length==1 -> { val v = t[0]; { d -> "$d$v".toInt() } } // Append
+                t[0] == '*' -> { val v = t.drop(1).toInt(); { d -> d * v } }
+                t[0] == '/' -> { val v = t.drop(1).toInt(); { d -> d / v } }
+                t == "oct"  -> { d -> d.toString(8).toInt() }
+                t == "bksp" -> { d -> d/10 }
+                "->" in t   -> { val [a,b] = t.split("->"); { d -> d.toString().replace(a, b).toInt() } }
                 else -> error("Invalid button $it")
             }
         }
 
     fun part1(buttons: List<Button>): Int {
         val numbers = mutableSetOf(0)
-        fun genNumbers(display: Int, toPress: Int, pressed: List<Button>) {
-            buttons.forEach { b ->
-                if (b.canPress(display)) {
-                    val dspy = b.press(display)
-                    numbers.add(dspy)
-                    if (toPress > 1) genNumbers(dspy, toPress - 1, pressed + b)
-                }
+        fun genNumbers(display: Int, toPress: Int) {
+            buttons.forEach { button ->
+                val dspy = button(display)
+                numbers.add(dspy)
+                if (toPress > 1) genNumbers(dspy, toPress - 1)
             }
         }
-        genNumbers(display = 0, toPress = 3, pressed = emptyList())
+        genNumbers(display = 0, toPress = 3)
         return numbers.sum()
     }
 
     fun part2(buttons: List<Button>): Int {
         val numbers = mutableSetOf(0)
-        fun genNumbers(display: Int, pressed: List<Button>) {
-            buttons.forEach { b ->
-                if (b.canPress(display)) {
-                    val dspy = b.press(display)
-                    if (dspy <= 9999 && dspy !in numbers) {
-                        numbers.add(dspy)
-                        genNumbers(dspy, pressed + b)
-                    }
+        fun genNumbers(display: Int) {
+            buttons.forEach { button ->
+                val dspy = button(display)
+                if (dspy <= 9999 && dspy !in numbers) {
+                    numbers.add(dspy)
+                    genNumbers(dspy)
                 }
             }
         }
-        genNumbers(display = 0, pressed = emptyList())
+        genNumbers(display = 0)
         return numbers.sum()
     }
 
