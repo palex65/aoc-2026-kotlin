@@ -9,6 +9,9 @@ data class Position(val row: Int, val col: Int) {
     override fun toString() = "($row, $col)"
 }
 
+operator fun Position.plus(p: Position) = Position(row+p.row , col+p.col)
+operator fun Position.minus(p: Position) = Position(row-p.row, col-p.col)
+
 data class Direction(val dRow: Int, val dCol: Int) {
     companion object {
         val UP = Direction(-1, 0)
