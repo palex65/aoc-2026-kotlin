@@ -11,6 +11,13 @@ data class Position(val row: Int, val col: Int) {
 
 operator fun Position.plus(p: Position) = Position(row+p.row , col+p.col)
 operator fun Position.minus(p: Position) = Position(row-p.row, col-p.col)
+infix fun Position.between(p: Position) = Position((row+p.row)/2, (col+p.col)/2)
+
+fun String.toPosition(): Position {
+    val txt = if (first() in "[{(") substring(1,length-1) else this
+    val [row,col] = txt.split(',').map(String::toInt)
+    return Position(row, col)
+}
 
 data class Direction(val dRow: Int, val dCol: Int) {
     companion object {
