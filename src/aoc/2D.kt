@@ -1,5 +1,7 @@
 package aoc
 
+import kotlin.math.absoluteValue
+
 /**
  * 2D data structures and operations
  * Types: Position, Direction, Map2D, Limits
@@ -11,6 +13,7 @@ data class Position(val row: Int, val col: Int) {
 
 operator fun Position.plus(p: Position) = Position(row+p.row , col+p.col)
 operator fun Position.minus(p: Position) = Position(row-p.row, col-p.col)
+operator fun Position.unaryMinus() = Position(-row, -col)
 infix fun Position.between(p: Position) = Position((row+p.row)/2, (col+p.col)/2)
 
 fun String.toPosition(): Position {
@@ -18,6 +21,9 @@ fun String.toPosition(): Position {
     val [row,col] = txt.split(',').map(String::toInt)
     return Position(row, col)
 }
+
+infix fun Position.manhattan(p: Position) =
+    (row-p.row).absoluteValue + (col-p.col).absoluteValue
 
 data class Direction(val dRow: Int, val dCol: Int) {
     companion object {
@@ -45,6 +51,8 @@ val allDirections = listOf(
 val orthogonalDirections = listOf(
     Direction.UP, Direction.RIGHT, Direction.DOWN, Direction.LEFT
 )
+
+val Direction.reverse get() = allDirections.first{ it.dRow==-dRow && it.dCol==-dCol }
 
 /**
  * Returns a new position by adding a direction.
@@ -166,6 +174,16 @@ fun CharMatrix.findAll(c: Char): Set<Position> = buildSet {
 }
 
 fun CharMatrix.limits() = Limits(size,get(0).size)
+
+fun CharMatrix.isEqualTo(a : CharMatrix): Boolean {
+    forEachIndexed { idx, row ->
+        if (!row.contentEquals(a[idx])) return false
+    }
+    return true
+}
+
+fun CharMatrix.copyOf() = List(size){ idx -> get(idx).copyOf() }
+
 
 
 

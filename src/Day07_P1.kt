@@ -17,11 +17,11 @@ fun main() {
                 "from" in desc -> {
                     val [ofs, a] = desc.split(" from ")
                     val o = ofs.toPosition();
-                    { (locs.loc(a) + o) .also { locs[name] = { it } } }
+                    { (locs.loc(a) + o) }
                 }
                 "between" in desc -> {
                     val [a,b] = desc.substringAfter("between ").split(" and ");
-                    { (locs.loc(a) between locs.loc(b)) .also { locs[name] = { it } } }
+                    { (locs.loc(a) between locs.loc(b)) }
                 }
                 else -> error("Invalid description $desc")
             }
