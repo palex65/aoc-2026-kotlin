@@ -41,3 +41,5 @@ fun <T> List<T>.splitBy( predicate: (T)->Boolean ): List<List<T>> = buildList {
  * Use: val (part1, part2, part3) = readInput("DayXX").splitByEmptyLine()
  */
 fun Lines.splitByEmptyLine(): List<Lines> = splitBy { it.isEmpty() }
+
+operator fun <K,T> Map<K,T>.invoke(key: K): T = getValue(key)

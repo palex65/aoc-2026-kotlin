@@ -42,16 +42,16 @@ data class Direction(val dRow: Int, val dCol: Int, val name: String) {
 /**
  * All Directions in the order of rotate 45º
  */
-val allDirections = listOf(
+val allDirections = [
     Direction.UP, Direction.UP_RIGHT, Direction.RIGHT, Direction.DOWN_RIGHT,
     Direction.DOWN, Direction.DOWN_LEFT, Direction.LEFT, Direction.UP_LEFT
-)
+]
 /**
  * Orthogonal Directions in the order of rotate 90º
  */
-val orthogonalDirections = listOf(
+val orthogonalDirections = [
     Direction.UP, Direction.RIGHT, Direction.DOWN, Direction.LEFT
-)
+]
 
 val Direction.reverse get() = allDirections.first{ it.dRow==-dRow && it.dCol==-dCol }
 
@@ -99,10 +99,18 @@ operator fun <T> Map2D<T>.contains(p: Position) = p.row in indices && p.col in g
  */
 fun <T> Map2D<T>.getOrNull(p: Position) = if (p in this) get(p) else null
 
+
+fun <T> Map2D<T>.validAroundOf(
+    p: Position,
+    dirs: List<Direction> =orthogonalDirections,
+    condition: (Position)-> Boolean = {true}
+): List<Position> =
+    dirs.mapNotNull { (p + it).takeIf { contains(it) && condition(it) } }
+
 /**
  * Limits of a rectangular map
  */
-data class Limits(val rows: Int, val cols:Int)
+data class Limits(val rows: Int, val cols:Int = rows)
 
 /**
  * Verifies if a position is inside the limits.

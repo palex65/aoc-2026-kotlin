@@ -5,10 +5,10 @@ fun main() {
     typealias Instructions = MutableMap<String, () -> Position>
     fun Instructions.loc(name: String): Position = getValue(name)()
 
-    fun List<String>.toInstructions(): Instructions {
+    fun Lines.toInstructions(): Instructions {
         val locs: Instructions = mutableMapOf()
-        forEach {
-            val [name, desc] = it.split(" is ")
+        forEach { line ->
+            val [name, desc] = line.split(" is ")
             locs[name] = when {
                 "at" in desc -> {
                     val pos = desc.substringAfter("at ").toPosition();
@@ -29,7 +29,7 @@ fun main() {
         return locs
     }
 
-    fun part1(input: List<String>): String {
+    fun part1(input: Lines): String {
         val instructions = input.toInstructions()
         val [r,c] = instructions.loc("SHOVEL")
         return "$r,$c"
