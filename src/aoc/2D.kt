@@ -25,17 +25,18 @@ fun String.toPosition(): Position {
 infix fun Position.manhattan(p: Position) =
     (row-p.row).absoluteValue + (col-p.col).absoluteValue
 
-data class Direction(val dRow: Int, val dCol: Int) {
+data class Direction(val dRow: Int, val dCol: Int, val name: String) {
     companion object {
-        val UP = Direction(-1, 0)
-        val DOWN = Direction(1, 0)
-        val LEFT = Direction(0, -1)
-        val RIGHT = Direction(0, 1)
-        val UP_LEFT = Direction(-1, -1)
-        val UP_RIGHT = Direction(-1, 1)
-        val DOWN_LEFT = Direction(1, -1)
-        val DOWN_RIGHT = Direction(1, 1)
+        val UP = Direction(-1, 0, "up")
+        val DOWN = Direction(1, 0, "down")
+        val LEFT = Direction(0, -1, "left")
+        val RIGHT = Direction(0, 1, "right")
+        val UP_LEFT = Direction(-1, -1, "ul")
+        val UP_RIGHT = Direction(-1, 1, "ur")
+        val DOWN_LEFT = Direction(1, -1, "dl")
+        val DOWN_RIGHT = Direction(1, 1, "dr")
     }
+    override fun toString() = name
 }
 
 /**
@@ -121,6 +122,17 @@ operator fun Limits.contains(p: Position) = p.inBounds(this)
  */
 fun Limits.allPositions(): Sequence<Position> = sequence {
     for (row in 0..<rows) for (col in 0..<cols) yield(Position(row, col))
+}
+
+fun Limits.allBorderPosition(): Sequence<Position> = sequence {
+    for(row in 0..<rows) {
+        yield(Position(row, 0))
+        if (cols>1) yield(Position(row, cols-1))
+    }
+    for(col in 1..<cols-1) {
+        yield(Position(0, col))
+        if (rows>1) yield(Position(rows-1, col))
+    }
 }
 
 fun allPositionsOf(rows: IntRange, cols: IntRange): Sequence<Position> = sequence {
