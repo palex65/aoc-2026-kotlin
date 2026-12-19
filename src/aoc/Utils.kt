@@ -1,3 +1,4 @@
+@file:Suppress("unused")
 package aoc
 import kotlin.io.path.Path
 import kotlin.io.path.readLines
