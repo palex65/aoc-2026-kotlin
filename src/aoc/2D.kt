@@ -1,3 +1,4 @@
+@file:Suppress("unused")
 package aoc
 
 import kotlin.math.absoluteValue
